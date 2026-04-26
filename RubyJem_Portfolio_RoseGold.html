@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruby Jem Gabalog — Real Estate VA & Lead Gen Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rose:    #b5676b;
+  --rose2:   #d4898d;
+  --rosegold:#c9906e;
+  --gold:    #c9906e;
+  --gold2:   #e8b89a;
+  --cream:   #fdf6f0;
+  --cream2:  #f5ebe0;
+  --cream3:  #ede0d4;
+  --dark:    #3d2314;
+  --dark2:   #5c3826;
+  --muted:   #9e7b6b;
+  --white:   #ffffff;
+  --text:    #3d2314;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+
+/* NAVBAR */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(253,246,240,0.97);
+  backdrop-filter:blur(12px);
+  padding:18px 40px;
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid rgba(201,144,110,0.2);
+}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--dark);letter-spacing:1px;}
+.nav-logo span{color:var(--rosegold);}
+.nav-links{display:flex;gap:32px;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:0.5px;transition:color 0.2s;}
+.nav-links a:hover{color:var(--rosegold);}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  background:linear-gradient(135deg,#3d2314 0%,#5c3826 40%,#7a4f3a 100%);
+  display:flex;align-items:center;justify-content:center;
+  padding:100px 40px 60px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-100px;right:-100px;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,144,110,0.15) 0%,transparent 70%);
+}
+.hero::after{
+  content:'';position:absolute;bottom:-150px;left:-100px;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(181,103,107,0.1) 0%,transparent 70%);
+}
+/* floating petals */
+.petal{position:absolute;opacity:0.07;font-size:60px;animation:float 8s ease-in-out infinite;}
+.petal:nth-child(1){top:15%;left:8%;animation-delay:0s;}
+.petal:nth-child(2){top:60%;right:10%;animation-delay:2s;}
+.petal:nth-child(3){bottom:20%;left:20%;animation-delay:4s;}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-20px) rotate(10deg);}}
+
+.hero-inner{max-width:900px;text-align:center;position:relative;z-index:2;animation:fadeUp 0.8s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+
+.hero-tag{
+  display:inline-block;
+  background:rgba(201,144,110,0.2);
+  border:1px solid rgba(201,144,110,0.4);
+  color:var(--gold2);
+  font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  padding:8px 20px;border-radius:30px;margin-bottom:28px;
+}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(52px,8vw,88px);font-weight:300;
+  color:var(--white);line-height:1.05;margin-bottom:24px;letter-spacing:-1px;
+}
+.hero h1 em{font-style:italic;color:var(--gold2);}
+.hero p{font-size:17px;color:rgba(255,255,255,0.65);max-width:560px;margin:0 auto 40px;line-height:1.7;font-weight:300;}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.btn-primary{
+  background:var(--rosegold);color:var(--white);
+  padding:14px 32px;border-radius:30px;
+  font-size:14px;font-weight:600;text-decoration:none;letter-spacing:0.3px;
+  transition:background 0.2s,transform 0.2s;box-shadow:0 6px 20px rgba(201,144,110,0.3);
+}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px);}
+.btn-outline{
+  border:1px solid rgba(255,255,255,0.3);color:rgba(255,255,255,0.85);
+  padding:14px 32px;border-radius:30px;
+  font-size:14px;font-weight:500;text-decoration:none;
+  transition:border-color 0.2s,color 0.2s;
+}
+.btn-outline:hover{border-color:var(--gold2);color:var(--gold2);}
+
+.hero-stats{
+  display:flex;justify-content:center;gap:48px;
+  margin-top:64px;padding-top:40px;
+  border-top:1px solid rgba(255,255,255,0.1);flex-wrap:wrap;
+}
+.hero-stat .num{font-family:'Cormorant Garamond',serif;font-size:42px;color:var(--gold2);font-weight:600;line-height:1;}
+.hero-stat .lbl{font-size:12px;color:rgba(255,255,255,0.45);margin-top:6px;text-transform:uppercase;letter-spacing:1px;}
+
+/* SECTIONS */
+section{padding:100px 40px;}
+.section-inner{max-width:1000px;margin:0 auto;}
+.section-tag{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--rosegold);margin-bottom:12px;}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,52px);font-weight:300;color:var(--dark);line-height:1.1;margin-bottom:16px;}
+.section-title em{font-style:italic;color:var(--rosegold);}
+.section-sub{font-size:15px;color:var(--muted);max-width:520px;line-height:1.7;font-weight:300;}
+
+/* ABOUT */
+.about{background:var(--white);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:60px;}
+.about-text p{font-size:15px;color:#7a5a4a;line-height:1.8;margin-bottom:16px;font-weight:300;}
+.about-text p strong{color:var(--dark);font-weight:600;}
+.about-skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;}
+.skill-tag{
+  background:var(--cream2);color:var(--dark2);
+  font-size:12px;font-weight:500;padding:6px 14px;border-radius:20px;
+  border:1px solid rgba(201,144,110,0.25);
+}
+.about-card{
+  background:linear-gradient(135deg,#3d2314 0%,#5c3826 100%);
+  border-radius:20px;padding:40px;position:relative;overflow:hidden;
+}
+.about-card::before{
+  content:'🌸';font-size:120px;position:absolute;
+  right:-20px;bottom:-20px;opacity:0.08;
+}
+.about-card h3{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--white);margin-bottom:6px;}
+.about-card .subtitle{color:var(--gold2);font-size:13px;margin-bottom:28px;}
+.about-card-stat{display:flex;justify-content:space-between;margin-bottom:20px;}
+.acs-val{font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold2);font-weight:600;}
+.acs-lbl{font-size:12px;color:rgba(255,255,255,0.45);margin-top:4px;}
+.about-contact{margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.1);}
+.about-contact a{color:rgba(255,255,255,0.7);font-size:13px;display:block;margin-bottom:8px;text-decoration:none;transition:color 0.2s;}
+.about-contact a:hover{color:var(--gold2);}
+
+/* SERVICES */
+.services{background:var(--cream);}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px;}
+.service-card{
+  background:var(--white);
+  border:1px solid rgba(201,144,110,0.15);
+  border-radius:16px;padding:36px 28px;
+  transition:transform 0.25s,box-shadow 0.25s,border-color 0.25s;
+  position:relative;overflow:hidden;
+}
+.service-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--rose),var(--rosegold));
+  transform:scaleX(0);transition:transform 0.3s;transform-origin:left;
+}
+.service-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(61,35,20,0.1);border-color:rgba(201,144,110,0.4);}
+.service-card:hover::before{transform:scaleX(1);}
+.service-icon{font-size:32px;margin-bottom:16px;}
+.service-card h3{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--dark);margin-bottom:10px;font-weight:600;}
+.service-card p{font-size:13px;color:var(--muted);line-height:1.7;font-weight:300;}
+.service-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;}
+.tool-tag{background:var(--cream2);color:var(--dark2);font-size:11px;padding:3px 10px;border-radius:10px;font-weight:500;}
+
+/* EXPERIENCE */
+.experience{background:linear-gradient(135deg,#3d2314 0%,#5c3826 100%);}
+.experience .section-title{color:var(--white);}
+.experience .section-sub{color:rgba(255,255,255,0.45);}
+.experience .section-tag{color:var(--gold2);}
+.exp-timeline{margin-top:60px;position:relative;}
+.exp-timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:rgba(201,144,110,0.25);}
+.exp-item{padding:0 0 48px 40px;position:relative;}
+.exp-item::before{
+  content:'🌸';position:absolute;left:-12px;top:0;font-size:20px;
+}
+.exp-dates{font-size:12px;color:var(--gold2);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.exp-item h3{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--white);margin-bottom:4px;}
+.exp-company{font-size:14px;color:rgba(255,255,255,0.45);margin-bottom:16px;}
+.exp-bullets{list-style:none;}
+.exp-bullets li{font-size:14px;color:rgba(255,255,255,0.65);padding:4px 0 4px 18px;position:relative;line-height:1.6;font-weight:300;}
+.exp-bullets li::before{content:'✦';position:absolute;left:0;color:var(--gold2);font-size:10px;top:7px;}
+
+/* PORTFOLIO */
+.portfolio{background:var(--cream);}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px;}
+.port-card{
+  background:var(--white);border-radius:16px;overflow:hidden;
+  border:1px solid rgba(201,144,110,0.12);
+  transition:transform 0.25s,box-shadow 0.25s;
+}
+.port-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(61,35,20,0.1);}
+.port-preview{
+  height:160px;display:flex;align-items:center;justify-content:center;font-size:48px;
+  position:relative;overflow:hidden;
+}
+.port-preview.p1{background:linear-gradient(135deg,#7a4f3a,#3d2314);}
+.port-preview.p2{background:linear-gradient(135deg,#b5676b,#7a2f32);}
+.port-preview.p3{background:linear-gradient(135deg,#c9906e,#8b5e40);}
+.port-preview.p4{background:linear-gradient(135deg,#d4898d,#a04f53);}
+.port-preview.p5{background:linear-gradient(135deg,#a0785a,#5c3826);}
+.port-preview.p6{background:linear-gradient(135deg,#e8b89a,#c9906e);}
+.port-body{padding:22px;}
+.port-cat{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--rosegold);margin-bottom:6px;}
+.port-card h3{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--dark);margin-bottom:8px;}
+.port-card p{font-size:13px;color:var(--muted);line-height:1.6;font-weight:300;}
+
+/* TESTIMONIALS */
+.testimonials{background:var(--white);}
+.testi-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:60px;}
+.testi-card{
+  background:var(--cream);border-radius:16px;padding:32px;
+  border:1px solid rgba(201,144,110,0.15);position:relative;
+}
+.testi-card::before{
+  content:'"';font-family:'Cormorant Garamond',serif;font-size:80px;
+  color:var(--rosegold);opacity:0.2;position:absolute;top:12px;left:20px;line-height:1;
+}
+.testi-card p{font-size:14px;color:#7a5a4a;line-height:1.8;margin-bottom:20px;font-style:italic;font-weight:300;padding-top:24px;}
+.testi-author{display:flex;align-items:center;gap:12px;}
+.testi-avatar{
+  width:42px;height:42px;border-radius:50%;
+  background:linear-gradient(135deg,var(--rose),var(--rosegold));
+  display:flex;align-items:center;justify-content:center;
+  color:white;font-weight:700;font-size:16px;
+}
+.testi-name{font-weight:600;font-size:14px;color:var(--dark);}
+.testi-role{font-size:12px;color:var(--muted);}
+.stars{color:var(--rosegold);font-size:13px;margin-bottom:4px;}
+
+/* CTA */
+.cta-section{
+  background:linear-gradient(135deg,#3d2314 0%,#7a4f3a 100%);
+  padding:100px 40px;text-align:center;position:relative;overflow:hidden;
+}
+.cta-section::before{
+  content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,144,110,0.1) 0%,transparent 70%);
+}
+.cta-section h2{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,6vw,60px);color:var(--white);font-weight:300;margin-bottom:16px;position:relative;}
+.cta-section h2 em{font-style:italic;color:var(--gold2);}
+.cta-section p{color:rgba(255,255,255,0.55);font-size:15px;max-width:480px;margin:0 auto 40px;font-weight:300;line-height:1.7;position:relative;}
+.cta-contacts{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;margin-top:48px;position:relative;}
+.cta-contact-item{text-align:center;}
+.cta-contact-item .icon{font-size:24px;margin-bottom:8px;}
+.cta-contact-item .val{color:var(--gold2);font-size:14px;font-weight:500;}
+.cta-contact-item .key{color:rgba(255,255,255,0.4);font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-top:2px;}
+
+/* FOOTER */
+footer{background:#2a1509;padding:28px 40px;text-align:center;font-size:13px;color:rgba(255,255,255,0.3);}
+footer span{color:var(--gold2);}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:16px 20px;}
+  .nav-links{display:none;}
+  section{padding:70px 20px;}
+  .about-grid{grid-template-columns:1fr;gap:40px;}
+  .services-grid{grid-template-columns:1fr;}
+  .portfolio-grid{grid-template-columns:1fr;}
+  .testi-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:28px;}
+}
+</style>
+</head>
+<body>
+
+<!-- floating petals -->
+<div class="petal" style="position:fixed;top:15%;left:5%;z-index:0;pointer-events:none">🌸</div>
+<div class="petal" style="position:fixed;top:60%;right:5%;z-index:0;pointer-events:none;animation-delay:2s">🌸</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">Ruby Jem <span>Gabalog</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#experience">Experience</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-tag">🌸 Available for Freelance Work</div>
+    <h1>Real Estate VA<br>& <em>Lead Generation</em><br>Specialist</h1>
+    <p>I help real estate businesses generate quality leads, manage operations, and grow their online presence — so you can focus on closing deals.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">💬 Work With Me</a>
+      <a href="#portfolio" class="btn-outline">View My Work →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">6+</div><div class="lbl">Years Experience</div></div>
+      <div class="hero-stat"><div class="num">50+</div><div class="lbl">Clients Served</div></div>
+      <div class="hero-stat"><div class="num">100s</div><div class="lbl">Leads Generated</div></div>
+      <div class="hero-stat"><div class="num">5★</div><div class="lbl">Client Rating</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="section-tag">About Me</div>
+    <h2 class="section-title">The person behind<br>the <em>results</em></h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Hi! I'm <strong>Ruby Jem Gabalog</strong>, a freelance Real Estate Virtual Assistant and Lead Generation Specialist based in Silang, Cavite, Philippines.</p>
+        <p>With <strong>6+ years of experience</strong> working with real estate businesses, marketing agencies, and entrepreneurs, I've helped clients grow their pipelines, manage their social media, and run effective email campaigns.</p>
+        <p>I combine traditional VA skills with <strong>modern AI tools</strong> — using ChatGPT, Canva AI, and automation workflows to deliver faster and smarter results for my clients.</p>
+        <div class="about-skills">
+          <span class="skill-tag">Apollo.io</span>
+          <span class="skill-tag">Sales Navigator</span>
+          <span class="skill-tag">Mailchimp</span>
+          <span class="skill-tag">Canva AI</span>
+          <span class="skill-tag">ChatGPT</span>
+          <span class="skill-tag">Zapier</span>
+          <span class="skill-tag">Google Suite</span>
+          <span class="skill-tag">Notion</span>
+        </div>
+      </div>
+      <div class="about-card">
+        <h3>Ruby Jem Gabalog</h3>
+        <div class="subtitle">Real Estate VA · Lead Gen · Social Media</div>
+        <div class="about-card-stat">
+          <div><div class="acs-val">6+</div><div class="acs-lbl">Years Freelancing</div></div>
+          <div><div class="acs-val">50+</div><div class="acs-lbl">Happy Clients</div></div>
+          <div><div class="acs-val">100%</div><div class="acs-lbl">Remote</div></div>
+        </div>
+        <div class="about-contact">
+          <a href="mailto:jemgabalog@gmail.com">✉️ jemgabalog@gmail.com</a>
+          <a href="#">🔗 linkedin.com/in/rubyjemgabalog</a>
+          <a href="#">📍 Silang, Cavite · Philippines</a>
+          <a href="#">📞 09684372943</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="section-tag">What I Offer</div>
+    <h2 class="section-title">Services that <em>move</em><br>your business forward</h2>
+    <p class="section-sub">From lead generation to branding — I handle the behind-the-scenes work so you can focus on growth.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🎯</div>
+        <h3>Lead Generation</h3>
+        <p>Find and qualify targeted leads using Apollo.io and Sales Navigator. Delivered with verified emails and lead scores.</p>
+        <div class="service-tools"><span class="tool-tag">Apollo.io</span><span class="tool-tag">Sales Navigator</span><span class="tool-tag">Hunter.io</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📧</div>
+        <h3>Email Marketing</h3>
+        <p>Create and manage full drip campaigns. Compelling copywriting + automation that converts cold leads into warm prospects.</p>
+        <div class="service-tools"><span class="tool-tag">Mailchimp</span><span class="tool-tag">Instantly.ai</span><span class="tool-tag">ChatGPT</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏠</div>
+        <h3>Real Estate VA</h3>
+        <p>Cold calling, client follow-ups, CRM management, scheduling, and pipeline coordination for real estate teams.</p>
+        <div class="service-tools"><span class="tool-tag">CRM</span><span class="tool-tag">Google Suite</span><span class="tool-tag">Trello</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>Social Media Management</h3>
+        <p>Full account management — content creation, scheduling, engagement, and growth strategy across all platforms.</p>
+        <div class="service-tools"><span class="tool-tag">Meta Suite</span><span class="tool-tag">Canva AI</span><span class="tool-tag">Buffer</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <h3>Branding & Design</h3>
+        <p>Logo design, marketing materials, and branded social media graphics that make your business look professional.</p>
+        <div class="service-tools"><span class="tool-tag">Canva</span><span class="tool-tag">Canva AI</span><span class="tool-tag">Midjourney</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <h3>Automation & Systems</h3>
+        <p>Connect your tools and automate repetitive tasks — from lead capture to email sequences — saving you hours every week.</p>
+        <div class="service-tools"><span class="tool-tag">Zapier</span><span class="tool-tag">Notion</span><span class="tool-tag">Google Sheets</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-inner">
+    <div class="section-tag">Work History</div>
+    <h2 class="section-title">6 years of <em>proven</em><br>real-world experience</h2>
+    <p class="section-sub">Every role shaped my ability to deliver results for real clients with real expectations.</p>
+    <div class="exp-timeline">
+      <div class="exp-item">
+        <div class="exp-dates">2022 — 2024</div>
+        <h3>Real Estate Cold Caller</h3>
+        <div class="exp-company">Plaza Real Estate Virtual Services</div>
+        <ul class="exp-bullets">
+          <li>Managed client calls and follow-up pipelines, working directly with the CEO</li>
+          <li>Maintained CRM records and ensured consistent lead follow-through</li>
+          <li>Consistently met weekly call targets and supported pipeline growth</li>
+        </ul>
+      </div>
+      <div class="exp-item">
+        <div class="exp-dates">2021 — 2022</div>
+        <h3>Real Estate Virtual Assistant</h3>
+        <div class="exp-company">Plaza Real Estate Virtual Services</div>
+        <ul class="exp-bullets">
+          <li>Managed all marketing materials, social media accounts, and email campaigns</li>
+          <li>Designed logos and branding assets using Canva</li>
+          <li>Ran Mailchimp campaigns achieving above-average open rates</li>
+        </ul>
+      </div>
+      <div class="exp-item">
+        <div class="exp-dates">2019 — 2021</div>
+        <h3>Social Media Engagement Specialist</h3>
+        <div class="exp-company">Mendez Social Media Marketing</div>
+        <ul class="exp-bullets">
+          <li>Grew follower counts and engagement for multiple client accounts</li>
+          <li>Developed content strategies aligned with client business goals</li>
+          <li>Monitored analytics to continuously improve performance</li>
+        </ul>
+      </div>
+      <div class="exp-item">
+        <div class="exp-dates">2018 — 2019</div>
+        <h3>Lead Generation Specialist</h3>
+        <div class="exp-company">Freelancer — Upwork / OnlineJobs.ph</div>
+        <ul class="exp-bullets">
+          <li>Sourced targeted leads using Apollo.io and LinkedIn Sales Navigator</li>
+          <li>Managed email outreach campaigns with strong open and reply rates</li>
+          <li>Delivered 50–100 verified leads per project with consistent 5-star feedback</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="section-inner">
+    <div class="section-tag">My Work</div>
+    <h2 class="section-title">Portfolio <em>samples</em><br>& case studies</h2>
+    <p class="section-sub">Real deliverables built for real estate and marketing clients.</p>
+    <div class="portfolio-grid">
+      <div class="port-card">
+        <div class="port-preview p1">📋</div>
+        <div class="port-body">
+          <div class="port-cat">Lead Generation</div>
+          <h3>20-Lead Real Estate Report</h3>
+          <p>Verified lead list with scores, status tags, and contact data built using Apollo.io and Sales Navigator.</p>
+        </div>
+      </div>
+      <div class="port-card">
+        <div class="port-preview p2">📧</div>
+        <div class="port-body">
+          <div class="port-cat">Email Marketing</div>
+          <h3>5-Email Drip Campaign</h3>
+          <p>Full outreach sequence with 47% open rate, personalized copy, and automated delivery via Mailchimp.</p>
+        </div>
+      </div>
+      <div class="port-card">
+        <div class="port-preview p3">📅</div>
+        <div class="port-body">
+          <div class="port-cat">Social Media</div>
+          <h3>Monthly Content Calendar</h3>
+          <p>Full month plan across Instagram, Facebook & LinkedIn with post types, copy, and scheduling strategy.</p>
+        </div>
+      </div>
+      <div class="port-card">
+        <div class="port-preview p4">🏠</div>
+        <div class="port-body">
+          <div class="port-cat">Real Estate VA</div>
+          <h3>Client Pipeline System</h3>
+          <p>CRM setup and call tracking system for a real estate team organizing 100+ leads in Google Sheets.</p>
+        </div>
+      </div>
+      <div class="port-card">
+        <div class="port-preview p5">🎨</div>
+        <div class="port-body">
+          <div class="port-cat">Branding</div>
+          <h3>Real Estate Brand Kit</h3>
+          <p>Logo, color palette, and social media templates designed for a real estate startup using Canva.</p>
+        </div>
+      </div>
+      <div class="port-card">
+        <div class="port-preview p6">⚡</div>
+        <div class="port-body">
+          <div class="port-cat">Automation</div>
+          <h3>Lead Automation Workflow</h3>
+          <p>Apollo → Google Sheets → Zapier → Mailchimp automation saving a client 4+ hours of manual work weekly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-inner">
+    <div class="section-tag">Client Feedback</div>
+    <h2 class="section-title">What clients <em>say</em></h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>Ruby Jem is incredibly organized and reliable. She managed our social media and lead generation simultaneously and delivered excellent results. Will definitely hire again!</p>
+        <div class="testi-author">
+          <div class="testi-avatar">M</div>
+          <div>
+            <div class="testi-name">Marjorie Mendez</div>
+            <div class="testi-role">CEO, Mendez Social Media Marketing</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>She worked directly with our team and handled client calls professionally. Her attention to detail and follow-through made our pipeline run smoothly. Highly recommended!</p>
+        <div class="testi-author">
+          <div class="testi-avatar">J</div>
+          <div>
+            <div class="testi-name">Joneil Plaza</div>
+            <div class="testi-role">Marketing Manager, Plaza Real Estate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <h2>Ready to <em>grow</em><br>your business?</h2>
+  <p>Let's work together. I'm available for real estate VA, lead generation, email marketing, and social media projects.</p>
+  <div class="hero-btns" style="position:relative">
+    <a href="mailto:jemgabalog@gmail.com" class="btn-primary">✉️ Email Me Now</a>
+    <a href="https://upwork.com" class="btn-outline">View Upwork Profile →</a>
+  </div>
+  <div class="cta-contacts">
+    <div class="cta-contact-item">
+      <div class="icon">📧</div>
+      <div class="val">jemgabalog@gmail.com</div>
+      <div class="key">Email</div>
+    </div>
+    <div class="cta-contact-item">
+      <div class="icon">📞</div>
+      <div class="val">09684372943</div>
+      <div class="key">Phone / WhatsApp</div>
+    </div>
+    <div class="cta-contact-item">
+      <div class="icon">🔗</div>
+      <div class="val">linkedin.com/in/rubyjemgabalog</div>
+      <div class="key">LinkedIn</div>
+    </div>
+    <div class="cta-contact-item">
+      <div class="icon">📍</div>
+      <div class="val">Silang, Cavite · Philippines</div>
+      <div class="key">Location</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>Ruby Jem Gabalog</span> · Real Estate VA & Lead Generation Specialist · Made with 🌸</p>
+</footer>
+
+</body>
+</html>
